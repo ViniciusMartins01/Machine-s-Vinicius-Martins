@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPTecher's Machine Vinicius Martins</title>
+</head>
+
+<body bgcolor="#00ffff">
+    <center>
+        <h1>SPTecher's Machine</h1>
+
+        <h3>Digite um número:</h3>
+        <input id="numero_entrada" type="text" placeholder="Ex: 42">
+        <br><br>
+        <h3>Digite a base de entrada:</h3>
+        <input id="base_entrada" type="text" placeholder="Ex: 2,8,10,16">
+        <br><br>
+        <h3>Digite a base de saída:</h3>
+        <input id="base_saida" type="text" placeholder="Ex: 2,8,10,16">
+        <br><br>
+        <button onclick="calcular()">Converter</button>
+        <p></p>
+        <div id="retorno"></div>
+    </center>
+
+<script>
+ 
+
+    function calcular(){
+        let nen = String(numero_entrada.value);
+        let be = base_entrada.value;
+        let bs = base_saida.value;
+        if(be == 2 && bs == 8){
+           retorno.innerHTML = calcularBinario(bs,nen)
+        }
+        if(be == 2 && bs == 10){
+           retorno.innerHTML = calcularBinario(bs,nen)
+        }
+        if(be == 2 && bs == 16){
+           retorno.innerHTML = calcularBinario(bs,nen)
+        }
+
+        if(be == 8 && bs == 2){
+           retorno.innerHTML = calcularParaBinario(be,nen)
+        }
+
+         if(be == 10 && bs == 2){
+           retorno.innerHTML = calcularParaBinario(be,nen)
+        }
+
+         if(be == 16 && bs == 2){
+           retorno.innerHTML = calcularParaBinario(be,nen)
+        }
+
+        if (be == 10 && bs == 8){
+            retorno.innerHTML = calcularBinario(bs,calcularParaBinario(be,nen))
+        }
+
+         if (be == 10 && bs == 16){
+            retorno.innerHTML = calcularBinario(bs,calcularParaBinario(be,nen))
+        }
+
+         if (be == 8 && bs == 10){
+            retorno.innerHTML = calcularBinario(bs,calcularParaBinario(be,nen))
+        }
+
+         if (be == 8 && bs == 16){
+            retorno.innerHTML = calcularBinario(bs,calcularParaBinario(be,nen))
+        }
+
+         if (be == 16 && bs == 8){
+            retorno.innerHTML = calcularBinario(bs,calcularParaBinario(be,nen))
+        }
+
+         if (be == 16 && bs == 10){
+            retorno.innerHTML = calcularBinario(bs,calcularParaBinario(be,nen))
+        }
+
+        
+    }
+
+
+    function calcularBinario(base_sa,nen){
+        let numero_01 = String(nen)
+        let base_en = Number(base_entrada.value)
+        let aux = Number(0)
+        let auxString = ''
+        let outString = ''
+
+        if (base_sa == 10) {
+            for (let index = numero_01.length - 1; index >= 0; index--) {
+                if (numero_01[index] == '1') {
+                    aux = aux + 2 ** ((numero_01.length - 1) - index)
+                }
+            }
+            outString = aux
+        
+        } else
+
+        if (base_sa == 8) {
+            for (let index = numero_01.length - 1; index >= 0; index = index - 3) {
+                auxString = `${numero_01[index]}`
+                console.log(auxString)
+                if ((index) > 0){auxString = `${numero_01[index-1]}${auxString}`} else {auxString = `0${auxString}`}
+                console.log(auxString)
+                if ((index - 1) > 0){auxString = `${numero_01[index-2]}${auxString}`} else {auxString = `0${auxString}`}
+                console.log(auxString)
+
+
+    
+                if (auxString == '000'){outString = '0'+outString}
+                if (auxString == '001'){outString = '1'+outString}
+                if (auxString == '010'){outString = '2'+outString}
+                if (auxString == '011'){outString = '3'+outString}
+                if (auxString == '100'){outString = '4'+outString}
+                if (auxString == '101'){outString = '5'+outString}
+                if (auxString == '110'){outString = '6'+outString}
+                if (auxString == '111'){outString = '7'+outString}
+                console.log(outString)
+            }
+           
+        } else
+
+        if (base_sa == 16) {
+            for (let index = numero_01.length - 1; index >= 0; index = index - 4) {
+                auxString = `${numero_01[index]}`
+                console.log(auxString)
+                console.log(index)
+                if ((index) > 0){auxString = `${numero_01[index-1]}${auxString}`} else {auxString = `0${auxString}`}
+                console.log(auxString)
+                console.log(index)
+                if ((index - 1) > 0){auxString = `${numero_01[index-2]}${auxString}`} else {auxString = `0${auxString}`}
+                console.log(auxString)
+                console.log(index)
+                if ((index - 2) > 0){auxString = `${numero_01[index-3]}${auxString}`} else {auxString = `0${auxString}`}
+                console.log(auxString)
+                console.log(index)
+
+
+    
+                if (auxString == '0000'){outString = '0'+outString}
+                if (auxString == '0001'){outString = '1'+outString}
+                if (auxString == '0010'){outString = '2'+outString}
+                if (auxString == '0011'){outString = '3'+outString}
+                if (auxString == '0100'){outString = '4'+outString}
+                if (auxString == '0101'){outString = '5'+outString}
+                if (auxString == '0110'){outString = '6'+outString}
+                if (auxString == '0111'){outString = '7'+outString}
+                if (auxString == '1000'){outString = '8'+outString}
+                if (auxString == '1001'){outString = '9'+outString}
+                if (auxString == '1010'){outString = 'A'+outString}
+                if (auxString == '1011'){outString = 'B'+outString}
+                if (auxString == '1100'){outString = 'C'+outString}
+                if (auxString == '1101'){outString = 'D'+outString}
+                if (auxString == '1110'){outString = 'E'+outString}
+                if (auxString == '1111'){outString = 'F'+outString}
+                console.log(outString)
+            }
+            
+        }
+        console.log(outString)
+        return outString;
+    }
+
+     function calcularParaBinario(base_en, nen) {
+        let numero_01 = String(nen)
+        let numero_01AsINT = Number(numero_01)
+        let base_sa = Number(base_saida.value)
+        let aux = Number(0)
+        let auxString = ''
+        let outString = ''
+
+       
+
+         if (base_en == 10) {
+            let x = Number(0)
+            while (numero_01AsINT >= 2**x){
+                x++
+                console.log(numero_01AsINT+" Contra "+2**x)
+            } 
+            x--
+            for(index = x;index >= 0;index--){
+                if (numero_01AsINT >= 2**index){
+                    outString = outString+"1"
+                    console.log(numero_01AsINT+" Contra "+2**index+" 1")
+                    numero_01AsINT = numero_01AsINT - (2**index)
+                } else {
+                    outString = outString+"0" 
+                    console.log(numero_01AsINT+" Contra "+2**index+" 0")
+                }
+
+
+            }
+
+
+        } else
+        
+        if (base_en == 8) {
+            let x = numero_01.length -1
+            console.log("a")
+        while(x >= 0){
+            console.log("b")
+            let n = numero_01[x]
+            if (n == '0'){outString = "000"+outString}
+            if (n == '1'){outString = "001"+outString}
+            if (n == '2'){outString = "010"+outString}
+            if (n == '3'){outString = "011"+outString}
+            if (n == '4'){outString = "100"+outString}
+            if (n == '5'){outString = "101"+outString}
+            if (n == '6'){outString = "110"+outString}
+            if (n == '7'){outString = "111"+outString}
+            console.log(outString)
+            console.log("c")
+            
+            
+            
+            x--
+        }
+        console.log(outString)
+        } else
+
+        if (base_en == 16) {
+            let x = numero_01.length -1
+            console.log("a")
+        while(x >= 0){
+            console.log("b")
+            let n = numero_01[x]
+            if (n == '0'){outString = "0000"+outString}
+            if (n == '1'){outString = "0001"+outString}
+            if (n == '2'){outString = "0010"+outString}
+            if (n == '3'){outString = "0011"+outString}
+            if (n == '4'){outString = "0100"+outString}
+            if (n == '5'){outString = "0101"+outString}
+            if (n == '6'){outString = "0110"+outString}
+            if (n == '7'){outString = "0111"+outString}
+            if (n == '8'){outString = "1000"+outString}
+            if (n == '9'){outString = "1001"+outString}
+            if (n == 'A'){outString = "1010"+outString}
+            if (n == 'B'){outString = "1011"+outString}
+            if (n == 'C'){outString = "1100"+outString}
+            if (n == 'D'){outString = "1101"+outString}
+            if (n == 'E'){outString = "1110"+outString}
+            if (n == 'F'){outString = "1111"+outString}
+            console.log(outString)
+            console.log("c")
+            
+            
+            
+            x--
+        }
+        console.log(outString)
+        }
+
+
+        return outString;
+    }
+
+</script>
+</body>
+
+</html>
